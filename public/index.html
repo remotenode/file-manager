@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>File Manager</h1>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3>Quick Access</h3>
+          <ul id="quickAccess" class="nav-list"></ul>
+        </div>
+        <div class="nav-section">
+          <h3>Bookmarks</h3>
+          <ul id="bookmarks" class="nav-list"></ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-nav">
+          <button id="btnBack" class="btn btn-icon" title="Back">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <button id="btnForward" class="btn btn-icon" title="Forward">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+          </button>
+          <button id="btnUp" class="btn btn-icon" title="Go Up">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+          </button>
+          <button id="btnRefresh" class="btn btn-icon" title="Refresh">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          </button>
+          <button id="btnHome" class="btn btn-icon" title="Home">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </button>
+        </div>
+
+        <div class="path-bar">
+          <input type="text" id="pathInput" class="path-input" placeholder="Enter path...">
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search..." class="search-input">
+            <button id="btnSearch" class="btn btn-icon" title="Search">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </button>
+          </div>
+          <div class="view-toggle">
+            <button id="btnGridView" class="btn btn-icon active" title="Grid View">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+            </button>
+            <button id="btnListView" class="btn btn-icon" title="List View">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 14h4v-4H4v4zm0 5h4v-4H4v4zM4 9h4V5H4v4zm5 5h12v-4H9v4zm0 5h12v-4H9v4zM9 5v4h12V5H9z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <button id="btnNewFolder" class="btn btn-text">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 6h-8l-2-2H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z"/></svg>
+          New Folder
+        </button>
+        <button id="btnNewFile" class="btn btn-text">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2zm-3-7V3.5L18.5 9H13z"/></svg>
+          New File
+        </button>
+        <button id="btnUpload" class="btn btn-text">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+          Upload
+        </button>
+        <button id="btnBookmark" class="btn btn-text">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          Bookmark
+        </button>
+        <div class="selection-actions" id="selectionActions" style="display: none;">
+          <span id="selectionCount">0 selected</span>
+          <button id="btnCopy" class="btn btn-text">Copy</button>
+          <button id="btnCut" class="btn btn-text">Cut</button>
+          <button id="btnPaste" class="btn btn-text" disabled>Paste</button>
+          <button id="btnDelete" class="btn btn-text btn-danger">Delete</button>
+          <button id="btnCompress" class="btn btn-text">Compress</button>
+        </div>
+      </div>
+
+      <!-- File Browser -->
+      <div class="file-browser" id="fileBrowser">
+        <div class="file-list grid-view" id="fileList"></div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span id="itemCount">0 items</span>
+        <span id="currentPath"></span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Context Menu -->
+  <div class="context-menu" id="contextMenu">
+    <ul>
+      <li data-action="open">Open</li>
+      <li data-action="download">Download</li>
+      <li class="separator"></li>
+      <li data-action="copy">Copy</li>
+      <li data-action="cut">Cut</li>
+      <li data-action="paste">Paste</li>
+      <li class="separator"></li>
+      <li data-action="rename">Rename</li>
+      <li data-action="delete" class="danger">Delete</li>
+      <li class="separator"></li>
+      <li data-action="compress">Compress</li>
+      <li data-action="extract">Extract Here</li>
+      <li class="separator"></li>
+      <li data-action="info">Properties</li>
+    </ul>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="modalOverlay">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- File Preview -->
+  <div class="preview-panel" id="previewPanel">
+    <div class="preview-header">
+      <span id="previewTitle">Preview</span>
+      <button id="btnClosePreview" class="btn btn-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div class="preview-content" id="previewContent"></div>
+  </div>
+
+  <!-- Hidden file input for uploads -->
+  <input type="file" id="fileUploadInput" style="display: none;" multiple>
+
+  <script src="app.js"></script>
+</body>
+</html>
